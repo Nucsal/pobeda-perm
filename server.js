@@ -87,6 +87,7 @@ server.post("/auth/login", async (req, res) => {
         }
 
         RememberMe(checkbox, req, user.id_user, login);
+        console.log(req.session.user)
         return res.status(200).send({message: "Успешная авторизация", redirect: "/"})
     } catch (error) {
         console.log(error)

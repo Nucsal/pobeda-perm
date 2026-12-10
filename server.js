@@ -22,7 +22,7 @@ const transport = nodemailer.createTransport({
     }
 })
 
-app.set('trust proxy', 1);
+server.set('trust proxy', 1);
 
 server.use(session({
     secret: process.env.SECRET_KEY,

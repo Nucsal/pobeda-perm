@@ -26,7 +26,7 @@ server.use(session({
     secret: process.env.SECRET_KEY,
     resave: false,
     saveUninitialized: true,
-    cookie: {secure: false} //СМЕНИТЬ НА TRUE
+    cookie: {secure: true} //СМЕНИТЬ НА TRUE
 }));
 
 const conn = mysql.createPool({

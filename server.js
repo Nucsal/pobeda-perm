@@ -22,11 +22,13 @@ const transport = nodemailer.createTransport({
     }
 })
 
+app.set('trust proxy', 1);
+
 server.use(session({
     secret: process.env.SECRET_KEY,
     resave: false,
-    saveUninitialized: true,
-    cookie: {secure: true} //СМЕНИТЬ НА TRUE
+    saveUninitialized: false,
+    cookie: {secure: true}
 }));
 
 const conn = mysql.createPool({

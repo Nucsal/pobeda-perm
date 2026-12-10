@@ -112,6 +112,7 @@ server.post("/auth/registration", async (req, res) => {
         const [result] = await conn.query("insert into users (login_user, password_user) value (?, ?)", [login, hashPassword])
 
         RememberMe(checkbox, req, result.insertId, login);
+        console.log(req.session.user)
         return res.status(200).send({message: "Успешная регистрация \nВНИМАНИЕ! \nРЕГИСТРАЦИЯ ВСКОРЕ БУДЕТ УДАЛЕНА", redirect: "/"});
     } catch (error) {
         console.log(error)
@@ -163,10 +164,10 @@ server.post("/forgotPassword", async (req, res) => {
         if (email == null) {
             return res.status(404).send({message:"Электронная почта не найдена"});
         };
-
+        
         const hashPassword = await bcrypt.hash(tempPassword, 10);
         await conn.query("update users set password_user = ? where login_user = ?", [hashPassword, login]);
-
+        console.log(tempPassword)
         await transport.sendMail({
             from: process.env.MAIL_FROM,
             to: email,

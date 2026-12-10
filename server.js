@@ -89,7 +89,6 @@ server.post("/auth/login", async (req, res) => {
         }
 
         RememberMe(checkbox, req, user.id_user, login);
-        console.log(req.session.user)
         return res.status(200).send({message: "Успешная авторизация", redirect: "/"})
     } catch (error) {
         console.log(error)
@@ -114,7 +113,6 @@ server.post("/auth/registration", async (req, res) => {
         const [result] = await conn.query("insert into users (login_user, password_user) value (?, ?)", [login, hashPassword])
 
         RememberMe(checkbox, req, result.insertId, login);
-        console.log(req.session.user)
         return res.status(200).send({message: "Успешная регистрация \nВНИМАНИЕ! \nРЕГИСТРАЦИЯ ВСКОРЕ БУДЕТ УДАЛЕНА", redirect: "/"});
     } catch (error) {
         console.log(error)
@@ -153,7 +151,6 @@ server.post("/forgotPassword", async (req, res) => {
         const tempPassword = crypto.randomBytes(12).toString("base64url");
 
         if (!login || login.length != 11) {
-            console.log(login);
             return res.status(400).send({message: "Укажите корректный лицевой счет"});
         };
 
@@ -169,7 +166,6 @@ server.post("/forgotPassword", async (req, res) => {
         
         const hashPassword = await bcrypt.hash(tempPassword, 10);
         await conn.query("update users set password_user = ? where login_user = ?", [hashPassword, login]);
-        console.log(tempPassword)
         await transport.sendMail({
             from: process.env.MAIL_FROM,
             to: email,
